@@ -1,24 +1,19 @@
-// src/App.jsx
 import React from "react";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Projects from "./components/Projects";
-import Resume from "./components/Resume";
-import Contact from "./components/Contact";
 import "./index.css";
 
-function App() {
-  return (
-    <div className="font-sans text-gray-800">
-      <Navbar />
-      <Hero />
-      <About />
-      <Projects />
-      <Resume />
-      <Contact />
-    </div>
-  );
+const work = [
+  ["01","Research · Science, Technology & Society","Beyond the Algorithm","Exploring TikTok, social connection, and the meaning of belonging.","Research into the relationship between algorithmic social media and human connection."],
+  ["02","Computer science capstone · In progress","Connection","Exploring technology that supports meaningful relationships.","How do algorithms affect our ability to communicate with, relate to, and empathize with others? My capstone explores this question and a relationship-centered application."],
+  ["03","Student engagement · UVA","Emerging Engineers","Creating opportunities for students to explore engineering.","Developed activities, tours and scavenger hunts to engage students with engineering and university life."],
+  ["04","Community · Program development","Youth Mentorship","Creating intentional spaces for young people to learn and grow.","Contributed to the development and launch of youth mentorship programming and curriculum."],
+  ["05","Mobile application","Thrive","A habit tracker centered on consistency without burnout.","A project exploring technology for sustainable habits."],
+  ["06","Application project","Wellbeing Scheduler","Making space for wellbeing in everyday schedules.","A scheduling project focused on calendar integration and self-care."]
+];
+export default function App(){
+  return <><a className="skip" href="#main">Skip to content</a><header className="wrap nav"><a className="brand" href="#top">MD<span>.</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact ↗</a></nav></header>
+  <main id="main"><section className="hero wrap" id="top"><div className="hero-main"><p className="eyebrow"><span className="dot"/> MEREDITH DADA / CHARLOTTESVILLE, VA</p><h1>Analytical thinking.<br/><em>Human perspective.</em></h1><p className="intro">Computer science student at the University of Virginia, exploring the intersection of technology, research, and human behavior.</p><div className="actions"><a className="button" href="#work">Explore my work <span>↘</span></a><a className="quiet" href="#about">About me ↗</a></div></div><aside className="hero-aside"><div className="mark" aria-hidden="true"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="98"/><ellipse cx="120" cy="120" rx="48" ry="98" transform="rotate(45 120 120)"/><ellipse cx="120" cy="120" rx="48" ry="98" transform="rotate(-45 120 120)"/><circle cx="120" cy="120" r="4" fill="currentColor"/></svg></div><p className="eyebrow">PEOPLE / SYSTEMS / IMPACT</p></aside></section>
+  <section id="work" className="wrap section"><div className="section-head"><div><p className="eyebrow">01 — SELECTED WORK</p><h2>Ideas in practice.</h2></div><p>Research, technology and community initiatives.</p></div><div className="grid">{work.map(([n,tag,title,desc,detail])=><article className="project" key={n}><div className={"project-art art-"+n} aria-hidden="true"><span className="art-index">{n} / 06</span><span className="art-title">{title}</span><div className="art-lines"><i/><i/><i/></div></div><div className="project-copy"><p className="eyebrow">{tag}</p><h3>{title}</h3><p>{desc}</p><details><summary>Project overview</summary><p>{detail}</p></details></div></article>)}</div></section>
+  <section id="about" className="dark"><div className="wrap split"><div><p className="eyebrow">02 — ABOUT</p><h2>Beyond<br/>the technical.</h2></div><div><p className="statement">I’m interested in understanding people, asking better questions, and finding thoughtful solutions to complex problems.</p><p>My background spans computer science, research, student engagement, and human services. I’m drawn to work that connects analytical thinking with meaningful real-world impact.</p></div></div></section>
+  <section id="experience" className="wrap section"><p className="eyebrow">03 — EXPERIENCE & EDUCATION</p><h2>What I bring.</h2><div className="split experience"><div><h3>Experience</h3><dl><dt>Behavior Technician / RBT</dt><dd>Acorn Health</dd><dt>Legal Assistant</dt><dd>Scott Kroner PLC</dd><dt>Student engagement & communications</dt><dd>University of Virginia</dd><dt>Youth mentorship & leadership</dt><dd>Community programming</dd></dl></div><div><h3>Education & skills</h3><dl><dt>University of Virginia</dt><dd>B.S. Computer Science · In progress</dd></dl><div className="skills">{["Python","Java","JavaScript","SQL","React","Research","User interviews","Surveys","Program development","Communication"].map(s=><span key={s}>{s}</span>)}</div></div></div></section>
+  <section id="contact" className="dark"><div className="wrap split"><div><p className="eyebrow">04 — CONTACT</p><h2>Let's connect.</h2></div><div><p>Interested in opportunities across research, analysis, technology, and community impact.</p><a className="button light" href="https://github.com/dadamere04">Find me on GitHub ↗</a></div></div></section></main><footer className="wrap footer"><span>© {new Date().getFullYear()} Meredith Dada</span><a href="#top">Back to top ↑</a></footer></>;
 }
-
-export default App;
